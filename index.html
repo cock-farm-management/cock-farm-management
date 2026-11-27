@@ -3,223 +3,304 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>কক ফার্ম ম্যানেজমেন্ট</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>কক ফার্ম ব্যবস্থাপনা</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f6f3;color:#18372a;font-family:Arial,"Noto Sans Bengali",sans-serif}
-header{background:#126b43;color:white;padding:22px}
-header h1{margin:0;font-size:23px}
-header p{margin:7px 0 0}
-main{max-width:1100px;margin:20px auto;padding:12px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-button{border:0;border-radius:9px;padding:11px 16px;background:#18794e;color:white;cursor:pointer;font-size:14px}
-button:hover{opacity:.85}
-.secondary{background:#e1eee6;color:#155a39}
-.card{background:white;border:1px solid #e1e9e3;border-radius:13px;padding:16px;margin-bottom:13px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stat strong{display:block;font-size:23px;margin-top:9px}
-input{width:100%;padding:11px;border:1px solid #ccd9d0;border-radius:8px;margin:6px 0 12px;font-size:15px}
-label{font-size:14px}
-.hidden{display:none}
-.batch{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:10px 0}
-.tabs button{white-space:nowrap}
-table{width:100%;border-collapse:collapse;margin-top:12px}
-td,th{padding:10px;border-bottom:1px solid #e3e9e4;text-align:left}
-.status{background:#e5f3e9;padding:12px;border-radius:9px;margin-bottom:15px;font-size:13px}
-@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}header h1{font-size:19px}}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:#f3f7f4;
+ color:#263b30;
+}
+header{
+ background:#126b43;
+ color:white;
+ padding:22px 15px;
+ text-align:center;
+}
+.logo{
+ width:85px;height:85px;
+ object-fit:contain;
+ border-radius:12px;
+ background:white;
+ padding:5px;
+}
+header h1{margin:10px 0 5px}
+header p{margin:5px}
+nav{
+ background:white;
+ padding:12px;
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:8px;
+ box-shadow:0 2px 8px #0001;
+}
+nav button{
+ border:0;
+ background:#e4f3e9;
+ color:#126b43;
+ padding:11px 15px;
+ border-radius:8px;
+ cursor:pointer;
+ font-size:15px;
+}
+nav button:hover{background:#126b43;color:white}
+main{max-width:1100px;margin:25px auto;padding:15px}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:15px;
+}
+.card{
+ background:white;
+ padding:22px;
+ border-radius:12px;
+ box-shadow:0 3px 12px #0001;
+}
+.card h3{color:#126b43;margin-top:0}
+.number{font-size:27px;font-weight:bold}
+.section{
+ background:white;
+ padding:22px;
+ border-radius:12px;
+ margin-top:20px;
+ box-shadow:0 3px 12px #0001;
+}
+input{
+ width:100%;
+ padding:11px;
+ margin:7px 0 15px;
+ border:1px solid #ccc;
+ border-radius:7px;
+}
+.save{
+ background:#126b43;
+ color:white;
+ padding:12px 20px;
+ border:0;
+ border-radius:8px;
+ cursor:pointer;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#65766c;
+}
+@media print{
+ nav{display:none}
+}
 </style>
 </head>
-<body>
-<header>
-<h1 id="farmTitle">আমার কক ফার্ম</h1>
-<p>পোল্ট্রি ফার্ম ম্যানেজমেন্ট সিস্টেম</p>
-</header>
-<main>
-<div class="status" id="status">ওয়েবসাইট চালু হয়েছে।</div>
 
-<div id="home">
+<body>
+
+<header>
+<img id="logoView" class="logo" alt="খামারের লোগো"
+src="">
+
+<h1 id="farmTitle">আমার কক ফার্ম</h1>
+<p id="farmAddress">খামারের পূর্ণ ঠিকানা</p>
+<p id="ownerView">উদ্যোক্তার নাম ও পরিচিতি</p>
+<p id="mobileView">মোবাইল নম্বর</p>
+<p id="emailView"></p>
+</header>
+
 <nav>
-<button onclick="newBatch()">＋ নতুন ব্যাচ তৈরি করুন</button>
-<button class="secondary" onclick="editFarm()">ফার্মের তথ্য</button>
+<button onclick="showPage('home')">🏠 ড্যাশবোর্ড</button>
+<button onclick="showPage('batch')">＋ নতুন ব্যাচ</button>
+<button onclick="showPage('purchase')">🛒 ক্রয় ও খরচ</button>
+<button onclick="showPage('vaccine')">💉 টিকা ও চিকিৎসা</button>
+<button onclick="showPage('mortality')">🐔 মৃত্যুর হিসাব</button>
+<button onclick="showPage('employee')">👨‍🌾 কর্মচারী</button>
+<button onclick="showPage('sales')">💰 বিক্রয় ও আয়</button>
+<button onclick="showPage('report')">📄 রিপোর্ট</button>
+<button onclick="showPage('settings')">⚙️ সেটিংস</button>
 </nav>
 
-<div class="stats">
-<div class="card">মোট ব্যাচ<strong id="count">০</strong></div>
-<div class="card">মোট মুরগি<strong id="birds">০</strong></div>
-<div class="card">মোট বিক্রয়<strong id="sales">০ টাকা</strong></div>
-<div class="card">মোট খরচ<strong id="cost">০ টাকা</strong></div>
+<main>
+
+<div id="home">
+<h2>খামারের ড্যাশবোর্ড</h2>
+<div class="cards">
+<div class="card">
+<h3>মোট ব্যাচ</h3>
+<div class="number">০</div>
+</div>
+<div class="card">
+<h3>মোট মুরগি</h3>
+<div class="number">০</div>
+</div>
+<div class="card">
+<h3>মোট বিক্রয়</h3>
+<div class="number">৳ ০</div>
+</div>
+<div class="card">
+<h3>মোট খরচ</h3>
+<div class="number">৳ ০</div>
+</div>
+<div class="card">
+<h3>মোট লাভ</h3>
+<div class="number">৳ ০</div>
+</div>
+<div class="card">
+<h3>মোট ক্ষতি</h3>
+<div class="number">৳ ০</div>
+</div>
+</div>
 </div>
 
-<h3>আপনার ব্যাচসমূহ</h3>
-<div id="batchList"></div>
+<div id="batch" class="section" hidden>
+<h2>নতুন ব্যাচ তৈরি</h2>
+<label>ব্যাচ নম্বর</label>
+<input placeholder="যেমন: BA-001">
+<label>ব্যাচ শুরুর তারিখ</label>
+<input type="date">
+<label>মুরগির সংখ্যা</label>
+<input type="number" placeholder="মুরগির সংখ্যা">
+<label>প্রতি বাচ্চার ক্রয়মূল্য</label>
+<input type="number" placeholder="টাকা">
+<button class="save">ব্যাচ সংরক্ষণ</button>
 </div>
 
-<div id="details" class="hidden">
-<button class="secondary" onclick="goHome()">← মূল মেনু</button>
-<h2 id="batchTitle"></h2>
-<div class="tabs" id="tabs"></div>
-<div class="card" id="content"></div>
+<div id="purchase" class="section" hidden>
+<h2>ক্রয় ও খরচ</h2>
+<p>বাচ্চা, খাবার, ওষুধ, পরিবহন, বিদ্যুৎ ও অন্যান্য খরচের হিসাব।</p>
 </div>
+
+<div id="vaccine" class="section" hidden>
+<h2>টিকা ও চিকিৎসা</h2>
+<label>টিকার নাম</label>
+<input placeholder="টিকার নাম">
+<label>তারিখ</label>
+<input type="date">
+<button class="save">টিকার তথ্য যোগ করুন</button>
+</div>
+
+<div id="mortality" class="section" hidden>
+<h2>মুরগির মৃত্যুর হিসাব</h2>
+<label>তারিখ</label>
+<input type="date">
+<label>মৃত মুরগির সংখ্যা</label>
+<input type="number">
+<label>মৃত্যুর কারণ</label>
+<input placeholder="কারণ লিখুন">
+<button class="save">তথ্য সংরক্ষণ</button>
+</div>
+
+<div id="employee" class="section" hidden>
+<h2>কর্মচারী ও বেতন</h2>
+<label>কর্মচারীর নাম</label>
+<input placeholder="নাম">
+<label>বেতন</label>
+<input type="number" placeholder="টাকা">
+<button class="save">সংরক্ষণ</button>
+</div>
+
+<div id="sales" class="section" hidden>
+<h2>মুরগি বিক্রয় ও আয়</h2>
+<label>বিক্রয়ের তারিখ</label>
+<input type="date">
+<label>বিক্রিত মুরগির সংখ্যা</label>
+<input type="number">
+<label>মোট বিক্রয় মূল্য</label>
+<input type="number">
+<button class="save">বিক্রয় তথ্য সংরক্ষণ</button>
+</div>
+
+<div id="report" class="section" hidden>
+<h2>কক ফার্ম ব্যবস্থাপনা রিপোর্ট</h2>
+<p>ব্যাচ নম্বর ও হিসাবের বিবরণ</p>
+<button class="save" onclick="window.print()">রিপোর্ট প্রিন্ট / PDF</button>
+<hr>
+<p>উদ্যোক্তার স্বাক্ষর: __________________</p>
+<p>নাম: __________________</p>
+<p>তারিখ: __________________</p>
+</div>
+
+<div id="settings" class="section" hidden>
+<h2>খামারের তথ্য ও লোগো</h2>
+
+<label>খামারের নাম</label>
+<input id="farmName" placeholder="খামারের নাম">
+
+<label>খামারের পূর্ণ ঠিকানা</label>
+<input id="farmAddr" placeholder="ঠিকানা">
+
+<label>উদ্যোক্তার নাম ও পরিচিতি</label>
+<input id="ownerName" placeholder="উদ্যোক্তার নাম">
+
+<label>মোবাইল নম্বর</label>
+<input id="mobile" placeholder="মোবাইল নম্বর">
+
+<label>ই-মেইল</label>
+<input id="email" type="email" placeholder="ই-মেইল">
+
+<label>খামারের লোগো নির্বাচন</label>
+<input id="logoFile" type="file" accept="image/*">
+
+<button class="save" onclick="saveSettings()">তথ্য সংরক্ষণ করুন</button>
+</div>
+
 </main>
 
+<footer>
+© কক ফার্ম ব্যবস্থাপনা | সকল অধিকার সংরক্ষিত
+</footer>
+
 <script>
-const STORAGE_KEY="cockFarmGitHubData";
-let db={farmName:"আমার কক ফার্ম",batches:[]};
-let current=null,active="basic";
+function showPage(id){
+ document.querySelectorAll('main > div').forEach(p=>{
+  p.hidden=true;
+ });
+ document.getElementById(id).hidden=false;
+ window.scrollTo(0,0);
+}
 
-const sections=[
-["purchase","পরিবহন / ক্রয় খরচ"],
-["feed","খাবার ক্রয়"],
-["medicine","ওষুধ / চিকিৎসা"],
-["income","অন্যান্য আয়"],
-["daily","দৈনিক / অন্যান্য খরচ"],
-["rent","জমি ভাড়া"],
-["electric","বিদ্যুৎ বিল"],
-["basic","সারাংশ"],
-["vaccines","টিকা"],
-["mortality","মুরগির মৃত্যু"],
-["employees","কর্মচারী বেতন"],
-["sales","মুরগি বিক্রয়"]
-];
+function saveSettings(){
+ const name=document.getElementById('farmName').value;
+ const address=document.getElementById('farmAddr').value;
+ const owner=document.getElementById('ownerName').value;
+ const mobile=document.getElementById('mobile').value;
+ const email=document.getElementById('email').value;
+ const file=document.getElementById('logoFile').files[0];
 
-const fields={
-purchase:["বিবরণ","তারিখ","খরচ"],
-feed:["খাবারের বিবরণ","তারিখ","খরচ"],
-medicine:["ওষুধের বিবরণ","তারিখ","খরচ"],
-income:["আয়ের বিবরণ","তারিখ","আয়"],
-daily:["খরচের বিবরণ","তারিখ","খরচ"],
-rent:["জমি ভাড়া","তারিখ","টাকা"],
-electric:["বিদ্যুৎ বিল","তারিখ","টাকা"],
-mortality:["তারিখ","মৃত্যুর সংখ্যা","বিবরণ"],
-employees:["কর্মচারীর নাম","মোবাইল","পদবি","বেতন"],
-sales:["তারিখ","বিক্রির পরিমাণ","প্রতি পিস মূল্য","মোট বিক্রয়"]
-};
+ const save=(logo)=>{
+  const data={name,address,owner,mobile,email,logo};
+  localStorage.setItem('farmProfile',JSON.stringify(data));
+  showProfile(data);
+  alert('খামারের তথ্য সংরক্ষণ হয়েছে');
+ };
 
-function save(){
-try{
-localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
-document.getElementById("status").textContent="তথ্য এই ব্রাউজারে সংরক্ষিত হয়েছে।";
-}catch(e){
-document.getElementById("status").textContent="সংরক্ষণে সমস্যা হয়েছে।";
+ if(file){
+  const reader=new FileReader();
+  reader.onload=e=>save(e.target.result);
+  reader.readAsDataURL(file);
+ }else{
+  const old=JSON.parse(localStorage.getItem('farmProfile')||'{}');
+  save(old.logo||'');
+ }
 }
+
+function showProfile(d){
+ document.getElementById('farmTitle').textContent=d.name||'আমার কক ফার্ম';
+ document.getElementById('farmAddress').textContent=d.address||'খামারের পূর্ণ ঠিকানা';
+ document.getElementById('ownerView').textContent=d.owner||'উদ্যোক্তার নাম ও পরিচিতি';
+ document.getElementById('mobileView').textContent=d.mobile?'মোবাইল: '+d.mobile:'';
+ document.getElementById('emailView').textContent=d.email?'ই-মেইল: '+d.email:'';
+ if(d.logo)document.getElementById('logoView').src=d.logo;
+ document.getElementById('farmName').value=d.name||'';
+ document.getElementById('farmAddr').value=d.address||'';
+ document.getElementById('ownerName').value=d.owner||'';
+ document.getElementById('mobile').value=d.mobile||'';
+ document.getElementById('email').value=d.email||'';
 }
-function load(){
-try{
-let d=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
-if(d&&Array.isArray(d.batches))db=d;
-}catch(e){}
-render();
-}
-function money(n){return Number(n||0).toLocaleString("bn-BD")+" টাকা";}
-function totals(b){
-let cost=Number(b.chicks||0)*Number(b.price||0);
-["purchase","feed","medicine","daily","rent","electric","employees"].forEach(k=>{
-(b[k]||[]).forEach(x=>cost+=Number(x.amount||x.salary||0));
-});
-let sales=(b.sales||[]).reduce((s,x)=>s+Number(x.amount||0),0);
-let income=(b.income||[]).reduce((s,x)=>s+Number(x.amount||0),0);
-return {cost,sales,income,profit:sales+income-cost};
-}
-function render(){
-document.getElementById("farmTitle").textContent=db.farmName;
-document.getElementById("count").textContent=db.batches.length;
-document.getElementById("birds").textContent=db.batches.reduce((s,b)=>s+Number(b.chicks||0),0);
-document.getElementById("sales").textContent=money(db.batches.reduce((s,b)=>s+totals(b).sales,0));
-document.getElementById("cost").textContent=money(db.batches.reduce((s,b)=>s+totals(b).cost,0));
-document.getElementById("batchList").innerHTML=db.batches.map(b=>`
-<div class="card batch">
-<div><b>${b.code}</b><p>মুরগি: ${b.chicks} পিস | লাভ/ক্ষতি: ${money(totals(b).profit)}</p></div>
-<div><button onclick="openBatch('${b.id}')">খুলুন</button>
-<button class="secondary" onclick="editBatch('${b.id}')">এডিট</button>
-<button style="background:#b83b3b" onclick="deleteBatch('${b.id}')">মুছুন</button></div>
-</div>`).join("")||'<div class="card">এখনো কোনো ব্যাচ নেই। নতুন ব্যাচ তৈরি করুন।</div>';
-}
-function newBatch(){
-let code=prompt("ব্যাচ নম্বর লিখুন:","BA-"+String(db.batches.length+1).padStart(2,"0"));
-if(!code)return;
-let b={id:String(Date.now()),code,chicks:0,price:0,purchase:[],feed:[],medicine:[],income:[],daily:[],rent:[],electric:[],vaccines:[],mortality:[],employees:[],sales:[]};
-db.batches.push(b);
-save();render();openBatch(b.id);editBatch(b.id);
-}
-function editBatch(id){
-let b=db.batches.find(x=>x.id===id);
-let chicks=prompt("মুরগির সংখ্যা:",b.chicks);
-if(chicks===null)return;
-let price=prompt("প্রতি বাচ্চার ক্রয় মূল্য:",b.price);
-if(price===null)return;
-b.chicks=Number(chicks)||0;b.price=Number(price)||0;
-save();render();openBatch(id);
-}
-function deleteBatch(id){
-if(!confirm("এই ব্যাচ মুছে ফেলবেন?"))return;
-db.batches=db.batches.filter(b=>b.id!==id);
-save();render();
-}
-function openBatch(id){
-current=db.batches.find(x=>x.id===id);
-if(!current)return;
-document.getElementById("home").classList.add("hidden");
-document.getElementById("details").classList.remove("hidden");
-document.getElementById("batchTitle").textContent=current.code;
-renderTabs();
-}
-function goHome(){
-document.getElementById("details").classList.add("hidden");
-document.getElementById("home").classList.remove("hidden");
-render();
-}
-function renderTabs(){
-document.getElementById("tabs").innerHTML=sections.map(([id,name])=>
-`<button class="${active===id?"":"secondary"}" onclick="setTab('${id}')">${name}</button>`).join("");
-showTab();
-}
-function setTab(id){active=id;renderTabs();}
-function showTab(){
-let el=document.getElementById("content"),b=current,t=totals(b);
-if(active==="basic"){
-el.innerHTML=`<h3>ব্যাচের সারাংশ</h3>
-<p>মুরগি: ${b.chicks} পিস</p>
-<p>বাচ্চা ক্রয়: ${money(b.chicks*b.price)}</p>
-<p>মোট বিক্রয়: ${money(t.sales)}</p>
-<p>মোট খরচ: ${money(t.cost)}</p>
-<p>লাভ / ক্ষতি: ${money(t.profit)}</p>`;
-return;
-}
-if(active==="vaccines"){
-el.innerHTML="<h3>টিকার তথ্য</h3><p>টিকার তথ্য যোগ করতে নিচের ফরম ব্যবহার করুন।</p>";
-}
-let names=fields[active];
-if(!names){return;}
-el.innerHTML=`<h3>${sections.find(x=>x[0]===active)[1]}</h3>
-<form onsubmit="addRecord(event)">
-${names.map((n,i)=>`<label>${n}</label><input name="f${i}" ${n==="তারিখ"?'type="date"':'type="text"'} required>`).join("")}
-<button type="submit">তথ্য সংরক্ষণ</button>
-</form>
-<table><thead><tr>${names.map(n=>`<th>${n}</th>`).join("")}<th>কাজ</th></tr></thead>
-<tbody>${(b[active]||[]).map((r,i)=>`<tr>${names.map((n,j)=>`<td>${r["f"+j]||""}</td>`).join("")}<td><button onclick="removeRecord(${i})">মুছুন</button></td></tr>`).join("")}</tbody></table>`;
-}
-function addRecord(e){
-e.preventDefault();
-let b=current,names=fields[active],obj={};
-names.forEach((n,i)=>obj["f"+i]=e.target.elements["f"+i].value);
-if(active==="sales")obj.amount=Number(obj.f2)*Number(obj.f1);
-if(active==="income")obj.amount=Number(obj.f2);
-if(["purchase","feed","medicine","daily","rent","electric"].includes(active))obj.amount=Number(obj.f2);
-if(active==="employees")obj.salary=Number(obj.f3);
-b[active].push(obj);
-save();showTab();render();
-}
-function removeRecord(i){
-if(!confirm("এই তথ্য মুছে ফেলবেন?"))return;
-current[active].splice(i,1);save();showTab();
-}
-function editFarm(){
-let name=prompt("খামারের নাম:",db.farmName);
-if(name){db.farmName=name;save();render();}
-}
-load();
+
+const saved=JSON.parse(localStorage.getItem('farmProfile')||'{}');
+showProfile(saved);
 </script>
+
 </body>
 </html>
